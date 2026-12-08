@@ -6,7 +6,9 @@
   "scripts": {
     "lint": "eslint . --ignore-path .gitignore --fix",
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
+    "dev": "nodemon src/index.js",
+    "db:setup": "sequelize-cli db:migrate && sequelize-cli db:seed:all",
+    "db:reset": "sequelize-cli db:seed:undo:all && sequelize-cli db:migrate:undo:all && npm run db:setup"
   },
   "keywords": [],
   "author": "",

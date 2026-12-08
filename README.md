@@ -22,7 +22,7 @@ A short description how to interact with this API and what it returns.
 ## API Reference
 
 
-Base URL `https://pt-api-8nrp.onrender.com`
+Base URL: your Vercel deployment (see [DEPLOYMENT.md](DEPLOYMENT.md)).
 
 ## Models
 

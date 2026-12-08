@@ -1,26 +1,7 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
+require('dotenv').config();
+const app = require('./app');
 
-const app = express();
-
-const { productsRouter } = require('./routes/products.routes');
-
-const port = 3000;
-
-app.use(cors());
-app.get('/', (_, res) => {
-	res.send('Hello World!');
-});
-
-app.use(express.static(path.resolve('public'), {
-	index: false,
-	redirect: false,
-	immutable: true,
-	maxAge: '7d',
-}));
-
-app.use('/products', productsRouter);
+const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
 	// eslint-disable-next-line no-console
